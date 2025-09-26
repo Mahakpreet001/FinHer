@@ -1,0 +1,181 @@
+/* Navbar Container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #fff5f8 0%, #fef0f5 100%);
+  padding: 12px 5%;
+  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.1);
+  border-bottom: 1px solid rgba(214, 51, 132, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo Section */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d63384;
+  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo img:hover {
+  transform: scale(1.05);
+}
+
+.brand-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #d63384 0%, #e83e8c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+/* Navigation Links */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links li {
+  position: relative;
+}
+
+.navbar-links li a {
+  text-decoration: none;
+  color: #6d2c62;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar-links li a:hover {
+  color: #d63384;
+  background-color: rgba(214, 51, 132, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Welcome Message */
+.navbar-links li span {
+  color: #8a4b76;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  background-color: rgba(214, 51, 132, 0.05);
+  border-radius: 15px;
+}
+
+/* Sign Up Button */
+.signup-btn {
+  background: linear-gradient(135deg, #d63384 0%, #e83e8c 100%);
+  color: white !important;
+  padding: 10px 20px !important;
+  border-radius: 25px !important;
+  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+}
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #c22575 0%, #d63384 100%);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 15px rgba(214, 51, 132, 0.4);
+}
+
+/* Logout Button */
+.logout-nav-btn {
+  background: linear-gradient(135deg, #6d2c62 0%, #8a4b76 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(109, 44, 98, 0.2);
+}
+
+.logout-nav-btn:hover {
+  background: linear-gradient(135deg, #5a2452 0%, #6d2c62 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(109, 44, 98, 0.3);
+}
+
+/* Active Link Styling */
+.navbar-links li a.active {
+  color: #d63384;
+  background-color: rgba(214, 51, 132, 0.1);
+  font-weight: 700;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px 5%;
+    gap: 15px;
+  }
+  
+  .navbar-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .navbar-links li a {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+  
+  .brand-name {
+    font-size: 1.5rem;
+  }
+  
+  .navbar-logo img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Animation for navbar on scroll */
+.navbar.scrolled {
+  padding: 8px 5%;
+  background: rgba(255, 245, 248, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* Add this to your Navbar.js component for scroll effect */
+/*
+useEffect(() => {
+  const handleScroll = () => {
+    if (window.scrollY > 50) {
+      document.querySelector('.navbar').classList.add('scrolled');
+    } else {
+      document.querySelector('.navbar').classList.remove('scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll);
+  return () => window.removeEventListener('scroll', handleScroll);
+}, []);
+*/

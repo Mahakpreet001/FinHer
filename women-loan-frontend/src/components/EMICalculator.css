@@ -1,0 +1,59 @@
+.emi-container {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: linear-gradient(to right, #ffe6f0, #fff0f5);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.emi-title {
+  font-size: 2rem;
+  color: #d63384;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sliders label {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  color: #b3005e;
+}
+
+.sliders input[type="range"] {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.emi-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.emi-box {
+  flex: 1;
+  min-width: 280px;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.emi-box h3 {
+  color: #d63384;
+  margin-bottom: 1rem;
+}
+
+.emi-box p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.savings {
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #008000;
+}

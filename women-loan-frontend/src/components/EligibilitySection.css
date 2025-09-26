@@ -1,0 +1,43 @@
+.eligibility-container {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: linear-gradient(to right, #ffe6f0, #fff0f5);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.eligibility-title {
+  font-size: 2rem;
+  color: #d63384;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.eligibility-table-wrapper {
+  overflow-x: auto;
+}
+
+.eligibility-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.eligibility-table th,
+.eligibility-table td {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.eligibility-table th {
+  background-color: #ffd6e8;
+  color: #b3005e;
+  font-weight: 600;
+}
+
+.eligibility-table td {
+  background-color: #fff;
+  color: #333;
+}
