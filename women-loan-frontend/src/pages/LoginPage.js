@@ -50,8 +50,12 @@ const LoginPage = () => {
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      // Redirect to dashboard or home
-      navigate('/dashboard');
+      // Redirect based on role
+      if (data.user.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/dashboard');
+      }
 
     } catch (error) {
       setError(error.message);
@@ -101,7 +105,7 @@ const LoginPage = () => {
           Don't have an account? <Link to="/signup">Sign up here</Link>
         </p>
 
-        
+
       </div>
     </div>
   );

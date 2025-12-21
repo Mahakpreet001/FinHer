@@ -8,66 +8,59 @@ const router = express.Router();
 // Input validation middleware (optional but recommended)
 const validateRegisterInput = (req, res, next) => {
   const { name, email, password } = req.body;
-  
+
   if (!name || !email || !password) {
-    return res.status(400).json({ 
+    return res.status(400).json({
       success: false,
-      error: 'Name, email and password are required' 
+      error: 'Name, email and password are required'
     });
   }
 
   // Email validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return res.status(400).json({ 
+    return res.status(400).json({
       success: false,
-      error: 'Please provide a valid email address' 
+      error: 'Please provide a valid email address'
     });
   }
 
   // Password strength validation
   if (password.length < 6) {
-    return res.status(400).json({ 
+    return res.status(400).json({
       success: false,
-      error: 'Password must be at least 6 characters long' 
+      error: 'Password must be at least 6 characters long'
     });
   }
 
   next();
 };
 
+const User = require('../models/User');
+
 // Register new user
 router.post('/register', validateRegisterInput, async (req, res) => {
   try {
-    const { name, email, password, phone, aadhar_number, business_name } = req.body;
+    const { name, email, password, confirmPassword, phone, aadhar_number } = req.body;
 
-    // Check if user exists
-    const userExists = await db.query('SELECT * FROM users WHERE email = $1', [email]);
-    if (userExists.rows.length > 0) {
-      return res.status(400).json({ 
-        success: false,
-        error: 'User already exists with this email' 
-      });
+    if (password !== confirmPassword) {
+      return res.status(400).json({ success: false, error: 'Passwords do not match' });
     }
 
-    // Hash password
-    const saltRounds = 12; // Increased for better security
-    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    // Check if user exists
+    const existingUser = await User.findByEmail(email);
+    if (existingUser) {
+      return res.status(400).json({ success: false, error: 'User already exists' });
+    }
 
-    // Insert user
-    const result = await db.query(
-      `INSERT INTO users (name, email, password, phone, aadhar_number, business_name) 
-       VALUES ($1, $2, $3, $4, $5, $6) 
-       RETURNING id, name, email, phone, business_name, created_at`,
-      [name, email, hashedPassword, phone, aadhar_number, business_name]
-    );
+    // Create user
+    const user = await User.create({
+      name, email, password, phone, aadhar_number, business_name: ''
+    });
 
-    // Generate JWT token after registration (optional - auto login)
+    // Generate Token
     const token = jwt.sign(
-      { 
-        id: result.rows[0].id, 
-        email: result.rows[0].email 
-      },
+      { id: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '24h' }
     );
@@ -75,25 +68,13 @@ router.post('/register', validateRegisterInput, async (req, res) => {
     res.status(201).json({
       success: true,
       message: 'User registered successfully',
-      token, // Added token for auto login
-      user: result.rows[0]
+      token,
+      user
     });
 
   } catch (error) {
     console.error('Registration error:', error);
-    
-    // Specific error handling
-    if (error.code === '23505') { // Unique constraint violation
-      return res.status(400).json({ 
-        success: false,
-        error: 'Email already exists' 
-      });
-    }
-    
-    res.status(500).json({ 
-      success: false,
-      error: 'Internal server error' 
-    });
+    res.status(500).json({ success: false, error: 'Server error' });
   }
 });
 
@@ -103,48 +84,29 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({ 
-        success: false,
-        error: 'Email and password are required' 
-      });
+      return res.status(400).json({ success: false, error: 'Email and password are required' });
     }
 
-    // Find user
-    const result = await db.query(
-      'SELECT * FROM users WHERE email = $1', 
-      [email]
-    );
-    
-    if (result.rows.length === 0) {
-      return res.status(400).json({ 
-        success: false,
-        error: 'Invalid email or password' 
-      });
+    // Find User
+    const user = await User.findByEmail(email);
+    if (!user) {
+      return res.status(400).json({ success: false, error: 'Invalid email or password' });
     }
 
-    const user = result.rows[0];
-
-    // Check password
-    const isMatch = await bcrypt.compare(password, user.password);
+    // Validate Password
+    const isMatch = await User.validatePassword(password, user.password);
     if (!isMatch) {
-      return res.status(400).json({ 
-        success: false,
-        error: 'Invalid email or password' 
-      });
+      return res.status(400).json({ success: false, error: 'Invalid email or password' });
     }
 
-    // Create token with more user info
+    // Create Token
     const token = jwt.sign(
-      { 
-        id: user.id, 
-        email: user.email,
-        name: user.name 
-      },
+      { id: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '24h' }
     );
 
-    // Remove password from user object
+    // Remove password from response
     const { password: _, ...userWithoutPassword } = user;
 
     res.json({
@@ -156,10 +118,7 @@ router.post('/login', async (req, res) => {
 
   } catch (error) {
     console.error('Login error:', error);
-    res.status(500).json({ 
-      success: false,
-      error: 'Internal server error' 
-    });
+    res.status(500).json({ success: false, error: 'Server error' });
   }
 });
 
@@ -168,11 +127,11 @@ router.get('/profile', async (req, res) => {
   try {
     // You'll need to add authentication middleware for this
     const token = req.header('Authorization')?.replace('Bearer ', '');
-    
+
     if (!token) {
-      return res.status(401).json({ 
+      return res.status(401).json({
         success: false,
-        error: 'Access denied. No token provided.' 
+        error: 'Access denied. No token provided.'
       });
     }
 
@@ -183,9 +142,9 @@ router.get('/profile', async (req, res) => {
     );
 
     if (result.rows.length === 0) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        error: 'User not found' 
+        error: 'User not found'
       });
     }
 
@@ -196,17 +155,17 @@ router.get('/profile', async (req, res) => {
 
   } catch (error) {
     console.error('Profile error:', error);
-    
+
     if (error.name === 'JsonWebTokenError') {
-      return res.status(401).json({ 
+      return res.status(401).json({
         success: false,
-        error: 'Invalid token' 
+        error: 'Invalid token'
       });
     }
-    
-    res.status(500).json({ 
+
+    res.status(500).json({
       success: false,
-      error: 'Internal server error' 
+      error: 'Internal server error'
     });
   }
 });

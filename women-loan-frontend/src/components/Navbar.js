@@ -17,22 +17,32 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-      <div className="navbar-logo">
+      <Link to="/" className="navbar-logo">
         <img
           src={logo}
           alt="WomenLoan Logo"
           style={{ width: '40px', marginRight: '10px', borderRadius: '50%' }}
         />
         <span className="brand-name">WomenLoan</span>
-      </div>
-      
+      </Link>
+
       <ul className="navbar-links">
         <li><Link to="/">Home</Link></li>
-        
+
         {user ? (
           <>
-            <li><Link to="/dashboard">Dashboard</Link></li>
-            <li><Link to="/apply">Apply Loan</Link></li>
+            {user.role === 'admin' ? (
+              <>
+                <li><Link to="/admin" className="admin-link">🛡️ Admin Portal</Link></li>
+                <li><Link to="/admin/loans" className="admin-link">💰 Manage Repayments</Link></li>
+              </>
+            ) : (
+              <>
+                <li><Link to="/dashboard">Dashboard</Link></li>
+                <li><Link to="/apply">Apply Loan</Link></li>
+                <li><Link to="/repayments">My Repayments</Link></li>
+              </>
+            )}
             <li><span>Welcome, {user.name}</span></li>
             <li><button onClick={handleLogout} className="logout-nav-btn">Logout</button></li>
           </>

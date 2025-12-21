@@ -1,13 +1,163 @@
+/* Global Design System Variables */
+:root {
+  /* Color Palette - Premium & Empowering */
+  --primary: #A020F0;
+  /* Vibrant Purple - Represents Ambition/Luxury */
+  --primary-dark: #7b1fa2;
+  /* Deep Purple */
+  --primary-light: #E0B0FF;
+  /* Soft Lavender */
+
+  --secondary: #FF007F;
+  /* Bold Pink - Represents Energy/Passion */
+  --secondary-light: #FFC0CB;
+  /* Soft Pink */
+
+  --accent: #00D4FF;
+  /* Electric Blue - For highlights/actions */
+  --success: #00AA90;
+  /* Teal - For success messages */
+  --warning: #FFB703;
+  --error: #FF3B3B;
+
+  /* Backgrounds & Surfaces */
+  --bg-main: #F8F9FD;
+  /* Very light cool gray */
+  --bg-dark: #0F172A;
+  /* Deep Navy for Dark Mode potential */
+  --surface: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.7);
+  /* For Glassmorphism */
+
+  /* Text Colors */
+  --text-main: #1E293B;
+  /* Slate 800 - Good contrast, softer than black */
+  --text-muted: #64748B;
+  /* Slate 500 */
+  --text-light: #F1F5F9;
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Shadows - Layered for depth */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(160, 32, 240, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-light: rgba(255, 255, 255, 0.3);
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+  --bg-main: #0F172A;
+  /* Slate 900 */
+  --surface: #1E293B;
+  /* Slate 800 */
+  --bg-dark: #020617;
+  /* Slate 950 */
+
+  --text-main: #F1F5F9;
+  /* Slate 100 */
+  --text-muted: #94A3B8;
+  /* Slate 400 */
+  --text-light: #E2E8F0;
+
+  --surface-glass: rgba(30, 41, 59, 0.85);
+  /* Dark Glass */
+  --border-light: rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* Modern CSS Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(160, 32, 240, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.05) 0%, transparent 20%);
+  color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* Global Form Elements */
+input,
+select,
+textarea {
+  background-color: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+/* Global Card Styles */
+.card,
+.benefit-card,
+.info-box,
+.application-card,
+.stat-card,
+.contact-card {
+  background-color: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  margin-top: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }

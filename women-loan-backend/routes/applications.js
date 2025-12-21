@@ -7,18 +7,28 @@ const router = express.Router();
 // Apply for loan
 router.post('/apply', auth, async (req, res) => {
   try {
-    const { loan_amount, interest_rate, tenure_months, purpose } = req.body;
+    const {
+      loan_amount, interest_rate, tenure_months, purpose,
+      annual_income, business_vintage, bank_account_no, ifsc_code
+    } = req.body;
     const user_id = req.user.id;
 
+    // Validation
     if (!loan_amount || !tenure_months) {
-      return res.status(400).json({ error: 'Loan amount and tenure are required' });
+      return res.status(400).json({ success: false, error: 'Please provide all required fields' });
     }
 
     const result = await db.query(
-      `INSERT INTO loans (user_id, loan_amount, interest_rate, tenure_months, purpose) 
-       VALUES ($1, $2, $3, $4, $5) 
+      `INSERT INTO loans (
+        user_id, loan_amount, interest_rate, tenure_months, purpose,
+        annual_income, business_vintage, bank_account_no, ifsc_code
+      )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        RETURNING *`,
-      [user_id, loan_amount, interest_rate || 12, tenure_months, purpose || 'Business loan']
+      [
+        user_id, loan_amount, interest_rate || 12, tenure_months, purpose || 'Business loan',
+        annual_income || 0, business_vintage || 0, bank_account_no || '', ifsc_code || ''
+      ]
     );
 
     res.status(201).json({

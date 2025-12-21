@@ -1,0 +1,74 @@
+.repayments-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.repayments-container h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.repayments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.repayments-table th,
+.repayments-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.repayments-table th {
+    background-color: #f8f9fa;
+    color: #666;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+    font-weight: 500;
+}
+
+.status-paid .badge {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-pending .badge {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-overdue .badge,
+.status-overdue td {
+    color: #721c24;
+}
+
+.status-overdue .badge {
+    background-color: #f8d7da;
+}
+
+tr.status-paid td {
+    color: #155724;
+    /* Green text for paid rows */
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}

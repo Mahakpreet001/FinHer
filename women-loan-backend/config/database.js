@@ -5,7 +5,7 @@ const pool = new Pool({
   user: process.env.DB_USER || 'postgres',
   host: process.env.DB_HOST || 'localhost',
   database: process.env.DB_NAME || 'women_loan_db',
-  password: process.env.DB_PASSWORD || 'Mandeep@001',
+  password: process.env.DB_PASSWORD || 'mahak',
   port: process.env.DB_PORT || 5432,
 });
 
@@ -21,3 +21,18 @@ pool.on('error', (err) => {
 module.exports = {
   query: (text, params) => pool.query(text, params),
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

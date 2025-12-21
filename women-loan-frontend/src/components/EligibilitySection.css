@@ -1,20 +1,27 @@
 .eligibility-container {
-  margin-top: 3rem;
-  padding: 2rem;
-  background: linear-gradient(to right, #ffe6f0, #fff0f5);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: var(--spacing-2xl) auto;
+  padding: var(--spacing-xl);
+  max-width: 1000px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .eligibility-title {
   font-size: 2rem;
-  color: #d63384;
-  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
   text-align: center;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  display: inline-block;
+  width: 100%;
 }
 
 .eligibility-table-wrapper {
   overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .eligibility-table {
@@ -23,21 +30,30 @@
   font-size: 1rem;
 }
 
-.eligibility-table th,
-.eligibility-table td {
-  border: 1px solid #ddd;
-  padding: 1rem;
-  text-align: left;
-  vertical-align: top;
-}
-
 .eligibility-table th {
-  background-color: #ffd6e8;
-  color: #b3005e;
+  background-color: rgba(160, 32, 240, 0.05);
+  /* very light primary */
+  color: var(--primary-dark);
   font-weight: 600;
+  text-align: left;
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid rgba(160, 32, 240, 0.1);
 }
 
 .eligibility-table td {
-  background-color: #fff;
-  color: #333;
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--surface);
+}
+
+.eligibility-table tr:last-child td {
+  border-bottom: none;
+}
+
+.eligibility-table tr:hover td {
+  background-color: var(--bg-main);
 }

@@ -10,8 +10,7 @@ const SignupPage = () => {
     password: '',
     confirmPassword: '',
     phone: '',
-    aadharNumber: '',
-    businessName: ''
+    aadharNumber: ''
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -31,6 +30,20 @@ const SignupPage = () => {
     setError('');
 
     // Validation
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (!phoneRegex.test(formData.phone)) {
+      setError('Invalid Phone Number (10 digits required, starting with 6-9)');
+      setLoading(false);
+      return;
+    }
+
+    const aadharRegex = /^\d{12}$/;
+    if (!aadharRegex.test(formData.aadharNumber)) {
+      setError('Invalid Aadhar Number (12 digits required)');
+      setLoading(false);
+      return;
+    }
+
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
       setLoading(false);
@@ -53,9 +66,9 @@ const SignupPage = () => {
           name: formData.name,
           email: formData.email,
           password: formData.password,
+          confirmPassword: formData.confirmPassword,
           phone: formData.phone,
-          aadhar_number: formData.aadharNumber,
-          business_name: formData.businessName
+          aadhar_number: formData.aadharNumber
         })
       });
 
@@ -66,8 +79,8 @@ const SignupPage = () => {
       }
 
       // Registration successful - redirect to login
-      navigate('/login', { 
-        state: { message: 'Registration successful! Please login.' } 
+      navigate('/login', {
+        state: { message: 'Registration successful! Please login.' }
       });
 
     } catch (error) {
@@ -130,16 +143,7 @@ const SignupPage = () => {
             />
           </div>
 
-          <div className="form-group">
-            <label>Business Name *</label>
-            <input
-              type="text"
-              name="businessName"
-              value={formData.businessName}
-              onChange={handleChange}
-              required
-            />
-          </div>
+
 
           <div className="form-group">
             <label>Password *</label>

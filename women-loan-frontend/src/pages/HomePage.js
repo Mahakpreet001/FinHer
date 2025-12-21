@@ -65,8 +65,15 @@ const HomePage = () => {
           <p>
             Stay informed and in control with our real-time loan tracking system. From application status to repayment schedules, everything is transparent and accessible. No more guesswork—just clear insights into your financial journey.
           </p>
-          {/* ✅ onClick handler add karo */}
-          <button className="apply-btn" onClick={handleApplyClick}>Apply Now</button>
+          {/* ✅ Redirect to Dashboard or Admin Portal */}
+          <button className="apply-btn" onClick={() => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.role === 'admin') {
+              navigate('/admin');
+            } else {
+              navigate('/dashboard');
+            }
+          }}>Track</button>
         </div>
 
         <div className="info-box">
@@ -74,8 +81,8 @@ const HomePage = () => {
           <p>
             We understand the unique challenges women face in business, and our support system reflects that. Connect with experts who truly get your goals, and join a community that celebrates your wins.
           </p>
-          {/* ✅ onClick handler add karo */}
-          <button className="apply-btn" onClick={handleApplyClick}>Apply Now</button>
+          {/* ✅ Redirect to Support */}
+          <button className="apply-btn" onClick={() => navigate('/support')}>Support</button>
         </div>
       </section>
 
