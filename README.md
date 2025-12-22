@@ -1,2 +1,5 @@
-npm start for frontend 
+npm start for frontend
+
+
+
 npm run dev for Backend
